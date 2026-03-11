@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Innovation Portfolio Dashboard</h3>
+
+    <a href="/ideas/submit/" class="btn">+ New Idea</a>
+
+    <table style="width:100%; margin-top:20px;">
+        <tr>
+            <th>Idea</th>
+            <th>Status</th>
+            <th>Alignment Score</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in ideas %}
+        <tr>
+            <td>{{ item.idea.title }}</td>
+
+            <td>
+                <span class="badge {{ item.report.status }}">
+                    {{ item.report.status|default:"pending" }}
+                </span>
+            </td>
+
+            <td>
+                {% if item.report.alignment_analysis %}
+                {{ item.report.alignment_analysis.alignment_score }}%
+                {% else %}
+                -
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/reports/view/{{ item.idea.id }}/">View Report</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

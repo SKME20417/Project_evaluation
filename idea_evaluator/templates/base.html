@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GlobalInfini AI Evaluator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+        }
+
+        .processing {
+            background: orange;
+        }
+
+        .completed {
+            background: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>GlobalInfini AI Idea Evaluator</h2>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+
+</html>

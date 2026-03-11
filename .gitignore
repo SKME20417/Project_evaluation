@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+.env
+*.env
+db.sqlite3
+idea_evaluator/idea_evaluator/settings_local.py

@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h3>{{ idea.title }}</h3>
+
+    {% if report %}
+    <span class="badge {{ report.status }}">
+        {{ report.status }}
+    </span>
+    {% else %}
+    <span class="badge processing">pending</span>
+    {% endif %}
+
+    <hr>
+
+    {% if report and report.alignment_analysis %}
+    <h4>Alignment Analysis</h4>
+
+    <p><b>Alignment Score:</b></p>
+
+    <div style="background:#e5e7eb; border-radius:6px; width:100%; margin-bottom:15px;">
+        <div style="
+                width:{{ report.alignment_analysis.alignment_score }}%;
+                background:#2563eb;
+                color:white;
+                padding:6px;
+                border-radius:6px;
+                text-align:center;">
+            {{ report.alignment_analysis.alignment_score }}%
+        </div>
+    </div>
+
+    <p><b>Prototype Maturity:</b>
+        {{ report.alignment_analysis.prototype_maturity }}
+    </p>
+
+    <h5>Implemented Features</h5>
+    <ul>
+        {% for f in report.alignment_analysis.implemented_features %}
+        <li>{{ f }}</li>
+        {% empty %}
+        <li>No implemented features detected</li>
+        {% endfor %}
+    </ul>
+
+    <h5>Missing Features</h5>
+    <ul>
+        {% for f in report.alignment_analysis.missing_features %}
+        <li>{{ f }}</li>
+        {% empty %}
+        <li>No missing features detected</li>
+        {% endfor %}
+    </ul>
+
+    {% endif %}
+</div>
+
+
+{% if report and report.summary_output %}
+<div class="card">
+    <h4>Non-Technical Summary</h4>
+
+    <p><b>Core Idea:</b><br>
+        {{ report.summary_output.core_idea }}
+    </p>
+
+    <p><b>Implementation Overview:</b><br>
+        {{ report.summary_output.implementation_overview }}
+    </p>
+
+    <p><b>Prototype Maturity:</b><br>
+        {{ report.summary_output.prototype_maturity }}
+    </p>
+</div>
+{% endif %}
+
+
+{% if report and report.business_evaluation %}
+<div class="card">
+    <h4>Business Evaluation</h4>
+
+    <p><b>Business Value:</b><br>
+        {{ report.business_evaluation.business_value }}
+    </p>
+
+    <p><b>Scalability:</b><br>
+        {{ report.business_evaluation.scalability }}
+    </p>
+
+    <p><b>Risks:</b><br>
+        {{ report.business_evaluation.risks }}
+    </p>
+
+    <p><b>Future Scope:</b><br>
+        {{ report.business_evaluation.future_scope }}
+    </p>
+</div>
+{% endif %}
+
+
+{% if report and report.market_analysis %}
+<div class="card">
+    <h4>Market Analysis</h4>
+
+    <p><b>Target Market:</b><br>
+        {{ report.market_analysis.target_market }}
+    </p>
+
+    <p><b>Market Potential:</b><br>
+        {{ report.market_analysis.market_potential }}
+    </p>
+
+    <p><b>Sales Positioning:</b><br>
+        {{ report.market_analysis.sales_positioning }}
+    </p>
+</div>
+{% endif %}
+
+{% endblock %}
